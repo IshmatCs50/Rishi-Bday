@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Alien 👽</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at top,#493568,#171329 65%,#090914);color:#fff;font-family:system-ui;text-align:center;min-height:100vh;padding:22px}
+main{max-width:600px;margin:25px auto}
+.card{background:#211a36;border:1px solid #80649e;border-radius:25px;padding:30px 20px;min-height:570px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:20px;box-shadow:0 15px 50px #0008}
+.small{font-size:11px;letter-spacing:3px;color:#d0b5ff}
+h1{font:42px Georgia,serif;margin:0}
+p{line-height:1.8;color:#e0d4ef;font-size:15px}
+.alien{font-size:75px;animation:float 3s infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+button{border:0;border-radius:30px;padding:14px 22px;background:#a27bd3;color:white;font-weight:bold;font-size:14px;margin:5px;cursor:pointer}
+button.secondary{background:#44345e;border:1px solid #9d7cbd}
+.letter{text-align:left;white-space:pre-line;line-height:1.9;background:#ffffff0b;border:1px solid #705c8e;padding:18px;border-radius:15px;font-family:Georgia;font-size:15px}
+footer{color:#b9a4d2;font-size:11px;margin:20px}
+</style>
+</head>
+<body>
+<main>
+<div class="small">EARTH SPACE AGENCY · TRANSMISSION 001</div>
+<section class="card" id="screen">
+<div class="small">AN UNEXPECTED FRIENDSHIP STORY</div>
+<div class="alien">🛸</div>
+<h1>Incoming<br>transmission...</h1>
+<p>A very special alien has been detected in this universe.</p>
+<p>IDENTITY: RISHI<br>CODENAME: ALIEN 👽</p>
+<button onclick="show(0)">OPEN TRANSMISSION ↗</button>
+</section>
+<footer>MADE WITH LOVE FROM EARTH ❤️</footer>
+</main>
+<script>
+const pages=[
+{
+tag:"CHAPTER 01 · THE BEGINNING",
+emoji:"📡",
+title:"It started with an anime...",
+body:"One random Instagram DM. One conversation about anime. And absolutely no idea where that conversation would lead.",
+extra:"Little did we know, a friendship was loading..."
+},
+{
+tag:"CHAPTER 02 · THE PLOT TWIST",
+emoji:"🌠",
+title:"And then came YOU.",
+body:"Different colleges. Different places. Random chats, silly jokes, anime talks and conversations that somehow became a part of everyday life.",
+extra:"From Parul to J&J, distance never got the final say."
+},
+{
+tag:"CHAPTER 03 · OUR ANIME UNIVERSE",
+emoji:"⚡",
+title:"Anime brought us here!",
+body:"Jujutsu Kaisen. Your Name. 5 Centimeters per Second.",
+extra:"Different stories, different worlds... but one very unexpected friendship. Some connections feel like they were written into the stars."
+},
+{
+tag:"CHAPTER 04 · APPRECIATION",
+emoji:"👽",
+title:"Why this alien is special",
+body:"Not because of one grand gesture. But because of the little efforts, thoughtful moments, your perspective and the kind of person you are.",
+extra:"A friendship without hidden intentions. No unnecessary expectations. Just genuine friendship. And I'm genuinely grateful for it."
+},
+{
+tag:"CHAPTER 05 · A MESSAGE FROM EARTH",
+emoji:"💌",
+title:"A little birthday letter",
+letter:`Happiest Birthday, Rishiiii! ❤️👽
+
+You know what is funny? We literally started talking because of an anime on Instagram, and look at us now. Who knew one random conversation would turn into such a beautiful friendship?
+
+I honestly don't even know when you became this important to me. Maybe it was your little efforts, your gestures, your way of thinking, or simply the way you are.
+
+I really wish I could be there today to celebrate with you, annoy you in person and make fun of you a little more than usual. 😂 But well, distance sucks!
+
+I wish you endless happiness, success, peace and everything your heart wishes for. Never lose the beautiful person you are.
+
+I'm genuinely glad our paths crossed. Thank you for being you, Rishi.
+
+Stay happy, stay blessed and keep shining, idiot! ❤️🫂
+
+P.S. Don't get too emotional. Your alien reputation is at stake. 😂`
+},
+{
+tag:"FINAL CHAPTER · MISSION COMPLETE",
+emoji:"🌍",
+title:"One last thing, Alien...",
+body:"Some people enter our lives unexpectedly and become a part of it that we never want to lose.",
+extra:"Distance is just geography. You're still one of my favourite humans in this universe.",
+signature:"Earth's favourite human ❤️"
+}
+];
+function show(n){
+const p=pages[n];
+let html=`<div class="small">${p.tag}</div>
+<div class="alien">${p.emoji}</div>
+<h1>${p.title}</h1>`;
+if(p.body)html+=`<p>${p.body}</p>`;
+if(p.extra)html+=`<p><i>${p.extra}</i></p>`;
+if(p.letter)html+=`<div class="letter">${p.letter}</div>`;
+if(p.signature)html+=`<h2>${p.signature}</h2>`;
+html+=`<div>
+<button class="secondary" onclick="show(${Math.max(0,n-1)})">← Previous</button>
+<button onclick="show(${n===5?0:n+1})">${n===5?"REPLAY ↻":"CONTINUE →"}</button>
+</div>`;
+document.getElementById("screen").innerHTML=html;
+}
+</script>
+</body>
+</html>
